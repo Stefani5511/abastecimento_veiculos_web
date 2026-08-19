@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor1: #1f1f1f;
+    --cor2: #ff8c00;
+    --cor3: #555555;
+    --cor4: #ffb84d;
+    --cor5: #fff8f0;
+    --fundo: #fff8f0;
+    --texto: #1f1f1f;
+    --card: #ffffff;
+    --borda: #dddddd;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    transition: 0.3s;
+}
+
+body.escuro {
+    --fundo: #1f1f1f;
+    --texto: #fff8f0;
+    --card: #2b2b2b;
+    --borda: #444444;
+}
+
+.tela {
+    min-height: 100vh;
+}
+
+.escondido {
+    display: none !important;
+}
+
+.splash {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.splash-conteudo {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.icone {
+    width: 200px;
+    max-width: 70vw;
+    object-fit: contain;
+}
+
+.tema-controle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+}
+
+.switch {
+    position: relative;
+    width: 55px;
+    height: 30px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background-color: #777;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 4px;
+    top: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background-color: var(--cor2);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(25px);
+}
+
+.btn-principal {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 30px;
+    background-color: var(--cor2);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-principal:hover {
+    background-color: #e67d00;
+    transform: translateY(-1px);
+}
+
+.home {
+    min-height: 100vh;
+}
+
+.cabecalho {
+    min-height: 70px;
+    background-color: var(--cor2);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.cabecalho h1 {
+    font-size: 22px;
+}
+
+.btn-adicionar {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    color: var(--cor2);
+    font-size: 32px;
+    line-height: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-adicionar:hover {
+    transform: scale(1.08);
+}
+
+.conteudo {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.medias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card-media {
+    background-color: var(--card);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--cor2);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-media span {
+    color: var(--cor3);
+    font-size: 14px;
+}
+
+body.escuro .card-media span {
+    color: var(--cor4);
+}
+
+.card-media strong {
+    font-size: 20px;
+    color: var(--cor2);
+}
+
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item {
+    background-color: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.item:hover {
+    border-color: var(--cor2);
+    transform: translateY(-1px);
+}
+
+.item-informacoes {
+    min-width: 0;
+    flex: 1;
+}
+
+.item-data {
+    color: var(--cor2);
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.item-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.item-detalhe {
+    background-color: var(--fundo);
+    border-radius: 5px;
+    padding: 5px 8px;
+}
+
+.btn-excluir {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #d32f2f;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+    background-color: #ffe5e5;
+}
+
+.lista-vazia {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--cor3);
+}
+
+body.escuro .lista-vazia {
+    color: var(--cor4);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--card);
+    color: var(--texto);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.modal-conteudo h2 {
+    margin-bottom: 20px;
+    color: var(--cor2);
+}
+
+.btn-fechar {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    color: var(--texto);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#formAbastecimento {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    outline: none;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.campo input:focus {
+    border-color: var(--cor2);
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        padding: 0 15px;
+    }
+
+    .cabecalho h1 {
+        font-size: 19px;
+    }
+
+    .conteudo {
+        padding: 15px;
+    }
+
+    .medias {
+        grid-template-columns: 1fr;
+    }
+
+    .item {
+        padding: 13px;
+    }
+
+    .item-detalhes {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .item-detalhe {
+        width: fit-content;
+    }
+
+    .modal-conteudo {
+        padding: 20px;
+    }
+}
